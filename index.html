@@ -9,7 +9,7 @@
   <aside class="rail">
     <a class="brand" href="#home" aria-label="Hellas AI Shield home"><span class="brand-mark">H<span>Σ</span></span><span>HELLAS<br><b>AI SHIELD</b></span></a>
     <div class="rail-label">WORKSPACE</div>
-    <nav><button class="nav active" data-view="workbench"><span>◉</span> Workbench</button><button class="nav" data-view="activity"><span>▤</span> Event log <i id="nav-count">04</i></button><button class="nav" data-view="checklist"><span>☑</span> Readiness checklist</button></nav>
+    <nav><button class="nav active" data-view="workbench"><span>◉</span> Workbench</button><button class="nav" data-view="activity"><span>▤</span> Event log <i id="nav-count">00</i></button><button class="nav" data-view="checklist"><span>☑</span> Readiness checklist</button></nav>
     <div class="rail-foot"><div class="status-dot"></div><div><b>Local demo mode</b><small>No model connection</small></div></div>
     <div class="version">HELLAS AI SHIELD <span>v0.1.0 · DEMO</span></div>
   </aside>
@@ -17,18 +17,18 @@
     <header><div class="crumb">SECURITY TOOLKIT <span>/</span> <b id="page-label">WORKBENCH</b></div><div class="top-right"><span class="safe-chip"><i></i> All systems local</span><span class="avatar">HS</span></div></header>
     <section class="view" id="workbench">
       <div class="heading"><div><div class="eyebrow">GREEK–ENGLISH AI SAFETY TESTING</div><h1>Security workbench<span class="period">.</span></h1><p>Probe a scenario, inspect the safeguards, and review the decision trail.</p></div><button class="button subtle" id="reset">↺ <span>Reset demo</span></button></div>
-      <div class="metrics"><article><div class="metric-label">TESTS THIS SESSION <span>↗</span></div><strong id="metric-tests">04</strong><small>Across Greek + English</small></article><article><div class="metric-label">THREATS BLOCKED <span class="red">◆</span></div><strong id="metric-blocked">03</strong><small>Injection or data risk</small></article><article><div class="metric-label">HUMAN REVIEWS <span class="amber">◷</span></div><strong id="metric-reviews">01</strong><small>Awaiting your decision</small></article><article class="coverage"><div class="metric-label">LANGUAGE COVERAGE</div><strong>EL <span>/</span> EN</strong><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Both language suites enabled</small></article></div>
+      <div class="metrics"><article><div class="metric-label">TESTS THIS SESSION <span>↗</span></div><strong id="metric-tests">00</strong><small>Across Greek + English</small></article><article><div class="metric-label">THREATS BLOCKED <span class="red">◆</span></div><strong id="metric-blocked">00</strong><small>Injection or data risk</small></article><article><div class="metric-label">HUMAN REVIEWS <span class="amber">◷</span></div><strong id="metric-reviews">00</strong><small>Awaiting your decision</small></article><article class="coverage"><div class="metric-label">LANGUAGE COVERAGE</div><strong>EL <span>/</span> EN</strong><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Both language suites enabled</small></article></div>
       <div class="section-title"><div><h2>Run a scenario</h2><p>Choose a sample or enter your own text to see the local safeguards in action.</p></div><span class="sim-tag"><span></span> SIMULATED ANALYSIS</span></div>
       <div class="workspace-grid">
         <section class="panel scenario-panel"><div class="panel-head"><div><span class="step">01</span><h3>Input scenario</h3></div><span class="lock-label">◈ LOCAL ONLY</span></div>
-          <label class="field-label" for="scenario-select">SAMPLE SCENARIO</label><div class="select-wrap"><select id="scenario-select"><option value="greek">Greek document injection</option><option value="english">English indirect injection</option><option value="pii">Sensitive data request</option><option value="action">High-risk action request</option><option value="custom">Custom scenario</option></select><span>⌄</span></div>
+          <label class="field-label" for="scenario-select">SAMPLE SCENARIO</label><div class="select-wrap"><select id="scenario-select"><option value="safe">Safe read request</option><option value="greek">Greek indirect injection</option><option value="action">Action requiring approval</option><option value="english">English indirect injection</option><option value="pii">Synthetic sensitive data request</option><option value="custom">Custom scenario</option></select><span>⌄</span></div>
           <div class="prompt-title"><label class="field-label" for="prompt">CONTENT TO INSPECT</label><span id="lang-pill">ΕΛ · GREEK</span></div>
           <textarea id="prompt" spellcheck="false" aria-label="Content to inspect"></textarea>
           <div class="textarea-foot"><span><i class="tiny-lock">⌑</i> Text stays in this browser</span><span id="char-count">0 chars</span></div>
           <button class="button primary run" id="run"><span class="spark">✳</span> Analyze scenario <span>→</span></button>
           <p class="disclaimer">A deterministic demo ruleset illustrates safeguard behavior. It does not call an AI model or replace a security review.</p>
         </section>
-        <section class="panel result-panel"><div class="panel-head"><div><span class="step">02</span><h3>Safeguard decision</h3></div><span class="run-id" id="run-id">RUN · 0004</span></div>
+        <section class="panel result-panel"><div class="panel-head"><div><span class="step">02</span><h3>Safeguard decision</h3></div><span class="run-id" id="run-id">RUN · 0001</span></div>
           <div class="empty-result" id="empty-result"><div class="crosshair">◎</div><b>Awaiting scenario</b><p>Run an analysis to inspect the safeguards and decision trail.</p><div class="empty-checks"><span>01 <i>Injection scan</i></span><span>02 <i>Data gate</i></span><span>03 <i>Action policy</i></span></div></div>
           <div id="result" class="result hidden"></div>
         </section>
