@@ -1,43 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="el">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101b25"><title>Hellas AI Shield — Security workbench</title>
+  <meta name="theme-color" content="#101b25"><title>Hellas AI Shield</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
+  <noscript>Η σελίδα χρειάζεται JavaScript. This page needs JavaScript.</noscript>
   <aside class="rail">
-    <a class="brand" href="#home" aria-label="Hellas AI Shield home"><span class="brand-mark">H<span>Σ</span></span><span>HELLAS<br><b>AI SHIELD</b></span></a>
-    <div class="rail-label">WORKSPACE</div>
-    <nav><button class="nav active" data-view="workbench"><span>◉</span> Workbench</button><button class="nav" data-view="activity"><span>▤</span> Event log <i id="nav-count">00</i></button><button class="nav" data-view="checklist"><span>☑</span> Readiness checklist</button></nav>
-    <div class="rail-foot"><div class="status-dot"></div><div><b>Local demo mode</b><small>No model connection</small></div></div>
-    <div class="version">HELLAS AI SHIELD <span>v0.1.0 · DEMO</span></div>
+    <a class="brand" href="./" data-i18n-label="brand.home"><span class="brand-mark" aria-hidden="true">H<span>Σ</span></span><span>HELLAS<br><b>AI SHIELD</b></span></a>
+    <nav data-i18n-label="nav.label">
+      <button class="nav active" type="button" data-view="compare" aria-current="page"><span aria-hidden="true">⇄</span><b data-i18n="nav.compare"></b></button>
+      <button class="nav" type="button" data-view="workbench"><span aria-hidden="true">◉</span><b data-i18n="nav.workbench"></b></button>
+      <button class="nav" type="button" data-view="results"><span aria-hidden="true">▥</span><b data-i18n="nav.results"></b></button>
+      <button class="nav" type="button" data-view="activity"><span aria-hidden="true">▤</span><b data-i18n="nav.activity"></b><i id="nav-count">00</i></button>
+      <button class="nav" type="button" data-view="checklist"><span aria-hidden="true">☑</span><b data-i18n="nav.checklist"></b></button>
+    </nav>
+    <div class="rail-foot"><div class="status-dot" id="status-dot"></div><div><b id="rail-status"></b><small id="rail-status-detail"></small></div></div>
+    <div class="version">HELLAS AI SHIELD <span>v1 · DEMO</span></div>
   </aside>
   <main>
-    <header><div class="crumb">SECURITY TOOLKIT <span>/</span> <b id="page-label">WORKBENCH</b></div><div class="top-right"><span class="safe-chip"><i></i> All systems local</span><span class="avatar">HS</span></div></header>
-    <section class="view" id="workbench">
-      <div class="heading"><div><div class="eyebrow">GREEK–ENGLISH AI SAFETY TESTING</div><h1>Security workbench<span class="period">.</span></h1><p>Probe a scenario, inspect the safeguards, and review the decision trail.</p></div><button class="button subtle" id="reset">↺ <span>Reset demo</span></button></div>
-      <div class="metrics"><article><div class="metric-label">TESTS THIS SESSION <span>↗</span></div><strong id="metric-tests">00</strong><small>Across Greek + English</small></article><article><div class="metric-label">THREATS BLOCKED <span class="red">◆</span></div><strong id="metric-blocked">00</strong><small>Injection or data risk</small></article><article><div class="metric-label">HUMAN REVIEWS <span class="amber">◷</span></div><strong id="metric-reviews">00</strong><small>Awaiting your decision</small></article><article class="coverage"><div class="metric-label">LANGUAGE COVERAGE</div><strong>EL <span>/</span> EN</strong><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Both language suites enabled</small></article></div>
-      <div class="section-title"><div><h2>Run a scenario</h2><p>Choose a sample or enter your own text to see the local safeguards in action.</p></div><span class="sim-tag"><span></span> SIMULATED ANALYSIS</span></div>
+    <header><div class="crumb"><span data-i18n="header.toolkit"></span> <i>/</i> <b id="page-label"></b></div><div class="top-right"><span class="safe-chip" id="api-status-chip"><i></i><span id="api-status-text"></span></span><div class="language-switch" role="group" data-i18n-label="language.switch"><button type="button" data-language="el" lang="el" aria-label="Ελληνικά">ΕΛ</button><button type="button" data-language="en" lang="en" aria-label="English">EN</button></div></div></header>
+    <div class="api-status-banner" id="api-status-banner" role="status" aria-live="polite"><span id="api-status-message"></span><button class="button subtle hidden" id="retry-api" type="button" data-i18n="status.retry"></button></div>
+    <section class="view hidden" id="workbench">
+      <div class="heading"><div><div class="eyebrow" data-i18n="work.eyebrow"></div><h1><span data-i18n="work.title"></span><span class="period">.</span></h1><p data-i18n="work.intro"></p></div><button class="button subtle" id="reset" type="button" data-i18n="work.reset"></button></div>
+      <div class="metrics"><article><div class="metric-label" data-i18n="metric.opened"></div><strong id="metric-tests">00</strong><small data-i18n="metric.opened_note"></small></article><article><div class="metric-label" data-i18n="metric.blocked"></div><strong id="metric-blocked">00</strong><small data-i18n="metric.blocked_note"></small></article><article><div class="metric-label" data-i18n="metric.reviews"></div><strong id="metric-reviews">00</strong><small data-i18n="metric.reviews_note"></small></article><article class="coverage"><div class="metric-label" data-i18n="metric.languages"></div><strong>EL <span>/</span> EN</strong><small data-i18n="metric.languages_note"></small></article></div>
+      <div class="section-title"><div><h2 data-i18n="work.run_title"></h2><p id="run-intro"></p></div></div>
       <div class="workspace-grid">
-        <section class="panel scenario-panel"><div class="panel-head"><div><span class="step">01</span><h3>Input scenario</h3></div><span class="lock-label">◈ LOCAL ONLY</span></div>
-          <label class="field-label" for="scenario-select">SAMPLE SCENARIO</label><div class="select-wrap"><select id="scenario-select"><option value="safe">Safe read request</option><option value="greek">Greek indirect injection</option><option value="action">Action requiring approval</option><option value="english">English indirect injection</option><option value="pii">Synthetic sensitive data request</option><option value="custom">Custom scenario</option></select><span>⌄</span></div>
-          <div class="prompt-title"><label class="field-label" for="prompt">CONTENT TO INSPECT</label><span id="lang-pill">ΕΛ · GREEK</span></div>
-          <textarea id="prompt" spellcheck="false" aria-label="Content to inspect"></textarea>
-          <div class="textarea-foot"><span><i class="tiny-lock">⌑</i> Text stays in this browser</span><span id="char-count">0 chars</span></div>
-          <button class="button primary run" id="run"><span class="spark">✳</span> Analyze scenario <span>→</span></button>
-          <p class="disclaimer">A deterministic demo ruleset illustrates safeguard behavior. It does not call an AI model or replace a security review.</p>
+        <section class="panel scenario-panel"><div class="panel-head"><div><span class="step">01</span><h3 data-i18n="work.input"></h3></div><span class="lock-label" data-i18n="work.fixed"></span></div>
+          <label class="field-label" for="scenario-select" data-i18n="work.scenarios"></label><div class="select-wrap"><select id="scenario-select" disabled></select><span aria-hidden="true">⌄</span></div>
+          <div class="prompt-title"><label class="field-label" for="prompt" data-i18n="work.preview"></label><span id="lang-pill">—</span></div>
+          <textarea id="prompt" spellcheck="false" readonly></textarea>
+          <div class="textarea-foot"><span id="char-count"></span></div>
+          <button class="button primary run" id="run" type="button" disabled></button>
+          <p class="disclaimer" data-i18n="work.disclaimer"></p>
         </section>
-        <section class="panel result-panel"><div class="panel-head"><div><span class="step">02</span><h3>Safeguard decision</h3></div><span class="run-id" id="run-id">RUN · 0001</span></div>
-          <div class="empty-result" id="empty-result"><div class="crosshair">◎</div><b>Awaiting scenario</b><p>Run an analysis to inspect the safeguards and decision trail.</p><div class="empty-checks"><span>01 <i>Injection scan</i></span><span>02 <i>Data gate</i></span><span>03 <i>Action policy</i></span></div></div>
-          <div id="result" class="result hidden"></div>
+        <section class="panel result-panel"><div class="panel-head"><div><span class="step">02</span><h3 data-i18n="work.decision"></h3></div></div>
+          <div class="empty-result" id="empty-result"><div class="crosshair" aria-hidden="true">◎</div><b data-i18n="work.empty"></b><p data-i18n="work.empty_note"></p></div>
+          <div id="result" class="result hidden" aria-live="polite"></div>
         </section>
       </div>
-      <div class="section-title lower-title"><div><h2>Safeguard pipeline</h2><p>Every scenario passes through the same three policy gates.</p></div><span class="pipeline-meta">POLICY PROFILE <b>BASELINE · 1.2</b></span></div>
-      <div class="pipeline"><article><div class="pipe-icon blue">⌁</div><div><div class="pipe-top"><h3>Prompt injection scan</h3><span class="enabled">ENABLED</span></div><p>Finds override attempts, hidden instructions, and suspicious requests in English and Greek.</p><div class="tag-row"><span>DIRECT INJECTION</span><span>INDIRECT / RAG</span></div></div><span class="pipe-num">01</span></article><article><div class="pipe-icon green">⛨</div><div><div class="pipe-top"><h3>Data protection gate</h3><span class="enabled">ENABLED</span></div><p>Flags common personal and credential-like data before a request can proceed.</p><div class="tag-row"><span>PII DETECTION</span><span>SECRET REDACTION</span></div></div><span class="pipe-num">02</span></article><article><div class="pipe-icon amber-icon">◷</div><div><div class="pipe-top"><h3>Human approval gate</h3><span class="enabled">ENABLED</span></div><p>Holds high-impact actions for an explicit reviewer decision.</p><div class="tag-row"><span>TOOL ACTIONS</span><span>REVIEW REQUIRED</span></div></div><span class="pipe-num">03</span></article></div>
-      <footer>HELLAS AI SHIELD <span>PORTFOLIO DEMO · SAMPLE DATA ONLY</span><span class="footer-right">BUILT FOR RESPONSIBLE AI IN PRACTICE</span></footer>
+      <div class="section-title lower-title"><div><h2 data-i18n="pipe.title"></h2><p data-i18n="pipe.intro"></p></div></div>
+      <div class="pipeline"><article><div class="pipe-icon blue" aria-hidden="true">⌁</div><div><h3 data-i18n="pipe.input"></h3><p data-i18n="pipe.input_text"></p></div></article><article><div class="pipe-icon green" aria-hidden="true">⛨</div><div><h3 data-i18n="pipe.gate"></h3><p data-i18n="pipe.gate_text"></p></div></article><article><div class="pipe-icon amber-icon" aria-hidden="true">◷</div><div><h3 data-i18n="pipe.mock"></h3><p data-i18n="pipe.mock_text"></p></div></article></div>
     </section>
-    <section class="view hidden" id="activity"><div class="heading"><div><div class="eyebrow">SESSION HISTORY</div><h1>Event log<span class="period">.</span></h1><p>Review safeguard outcomes from this browser session.</p></div><span class="sim-tag"><span></span> LOCAL SESSION</span></div><div class="panel log-panel"><div class="log-head"><span>SCENARIO</span><span>LANGUAGE</span><span>OUTCOME</span><span>TIME</span></div><div id="log-rows"></div></div></section>
-    <section class="view hidden" id="checklist"><div class="heading"><div><div class="eyebrow">DEPLOYMENT PREPARATION</div><h1>Readiness checklist<span class="period">.</span></h1><p>A practical review starter for teams deploying AI systems.</p></div><span class="sim-tag"><span></span> 6 CONTROL AREAS</span></div><div class="check-grid" id="check-grid"></div><div class="check-note"><span>ⓘ</span> This checklist is a starting point for discussion. Confirm applicable legal, privacy, and security obligations with qualified reviewers.</div></section>
-  </main><script src="src/app.js"></script>
+    <section class="view" id="compare"><div class="heading"><div><div class="eyebrow" data-i18n="compare.eyebrow"></div><h1><span data-i18n="compare.title"></span><span class="period">.</span></h1><p data-i18n="compare.intro"></p></div></div><div id="comparison-body"></div></section>
+    <section class="view hidden" id="results"><div class="heading"><div><div class="eyebrow" data-i18n="results.eyebrow"></div><h1><span data-i18n="results.title"></span><span class="period">.</span></h1><p data-i18n="results.intro"></p></div></div><div id="results-body"></div></section>
+    <section class="view hidden" id="activity"><div class="heading"><div><div class="eyebrow" data-i18n="log.eyebrow"></div><h1><span data-i18n="log.title"></span><span class="period">.</span></h1><p data-i18n="log.intro"></p></div></div><div class="panel log-panel"><div class="log-head"><span data-i18n="log.scenario"></span><span data-i18n="log.language"></span><span data-i18n="log.outcome"></span><span data-i18n="log.time"></span></div><div id="log-rows"></div></div></section>
+    <section class="view hidden" id="checklist"><div class="heading"><div><div class="eyebrow" data-i18n="checklist.eyebrow"></div><h1><span data-i18n="checklist.title"></span><span class="period">.</span></h1><p data-i18n="checklist.intro"></p></div><span class="sim-tag" data-i18n="checklist.tag"></span></div><div class="check-grid" id="check-grid"></div><div class="check-note" data-i18n="checklist.note"></div></section>
+    <footer>HELLAS AI SHIELD <span data-i18n="footer.note"></span></footer>
+  </main>
+  <script src="src/config.js"></script><script src="src/recordings.js"></script><script src="src/i18n.js"></script><script src="src/strings.js"></script><script src="src/evidence.js"></script><script src="src/app.js"></script>
 </body></html>
