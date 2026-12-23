@@ -80,4 +80,4 @@ If the model gives no answer, the text is held for review.
 
 ## Reuse
 
-No license is granted. This repository is available for portfolio viewing and evaluation; copying, modifying, or redistributing the code or assets requires the owner's permission. No `LICENSE` file is included.
+Copyright (c) 2026 Christodoulos Karapatakis. All rights reserved. This is not open source: you may view this repository and its demo page for evaluation only. Any other use, including copying, modifying, or redistributing, requires prior written permission. Because the repository is public, [GitHub's Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (section D.5) also let other GitHub users view and fork it on GitHub. See [`LICENSE`](LICENSE).

@@ -46,6 +46,6 @@ test("every key used by the page exists", () => {
 test("the page has no fixed text outside the translated elements", () => {
   const visible = html.replace(/<head>[\s\S]*?<\/head>|<noscript>.*?<\/noscript>|<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "\n");
   const words = visible.split("\n").map(line => line.trim()).filter(line => /[A-Za-zΑ-ω]{2}/.test(line));
-  const allowed = /^(HELLAS|AI SHIELD|HELLAS AI SHIELD|v[\d.]+ · (DEMO|LOCAL)|ΕΛ|EN|EL|OpenAI|Gemini|Anthropic|Ollama)$/;
+  const allowed = /^(HELLAS|AI SHIELD|HELLAS AI SHIELD|v[\d.]+ · (DEMO|LOCAL)|© 2026 Christodoulos Karapatakis|ΕΛ|EN|EL|OpenAI|Gemini|Anthropic|Ollama)$/;
   assert.deepEqual(words.filter(line => !allowed.test(line)), []);
 });

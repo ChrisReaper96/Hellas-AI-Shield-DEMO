@@ -8,7 +8,7 @@ import { loadPage } from "./dom-stub.mjs";
 import { root } from "./scripts.mjs";
 
 const ALLOWED = [
-  ".github/workflows/ci.yml", ".gitignore", "DEPLOYMENT_CHECKLIST.md", "README.md", "index.html",
+  ".github/workflows/ci.yml", ".gitignore", "DEPLOYMENT_CHECKLIST.md", "LICENSE", "README.md", "index.html",
   "src/app.js", "src/config.js", "src/evidence.js", "src/i18n.js", "src/recordings.js", "src/strings.js", "src/styles.css",
   "tests/dom-stub.mjs", "tests/evidence.test.mjs", "tests/language.test.mjs", "tests/public-files.test.mjs", "tests/scripts.mjs", "tests/secrets.test.mjs", "tests/ui.test.mjs"
 ];
@@ -18,6 +18,14 @@ const data = loadPage(fileURLToPath(new URL("src/recordings.js", root)), {}).run
 
 test("only the listed files are in the repository", () => {
   assert.deepEqual(files.filter(name => !ALLOWED.includes(name)), []);
+});
+
+test("the license, README and page footer name the same copyright holder", () => {
+  const read = name => readFileSync(new URL(name, root), "utf8");
+  const notice = read("LICENSE").match(/^Copyright \(c\) (\d{4}) (.+?)\. All rights reserved\.\r?\n/);
+  assert.ok(notice, "LICENSE must start with the copyright notice");
+  assert.ok(read("README.md").includes(notice[0].trim()));
+  assert.match(read("index.html"), new RegExp(`<footer>.*© ${notice[1]} ${notice[2]}</span></footer>`));
 });
 
 test("the recordings hold only the selected scenarios and aggregate numbers", () => {
